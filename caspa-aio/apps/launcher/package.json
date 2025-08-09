@@ -1,0 +1,73 @@
+{
+  "name": "caspa-launcher",
+  "version": "0.1.0",
+  "main": "dist/main.js",
+  "type": "module",
+  "productName": "CASPA",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && tsc -p tsconfig.json && electron-builder --dir",
+    "make:win": "electron-builder --win nsis",
+    "make:mac": "electron-builder --mac dmg",
+    "make:linux": "electron-builder --linux AppImage",
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron": "^32",
+    "electron-updater": "^6",
+    "execa": "^9",
+    "fs-extra": "^11",
+    "react": "^18",
+    "react-dom": "^18",
+    "zod": "^3"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "electron-builder": "^24",
+    "vite": "^5",
+    "vite-plugin-electron": "^0.28",
+    "typescript": "^5.5.4"
+  },
+  "build": {
+    "appId": "com.caspa.app",
+    "files": [
+      "dist/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../../third_party/agenticSeek",
+        "to": "agenticSeek",
+        "filter": [
+          "**/*",
+          "!**/.git/**"
+        ]
+      }
+    ],
+    "directories": {
+      "buildResources": "src/renderer/assets/ghost"
+    },
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "src/renderer/assets/ghost/icon.icns"
+    },
+    "nsis": {
+      "oneClick": true,
+      "allowElevation": true,
+      "perMachine": false
+    },
+    "win": {
+      "icon": "src/renderer/assets/ghost/icon.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility",
+      "icon": "src/renderer/assets/ghost/icon.png"
+    }
+  }
+}

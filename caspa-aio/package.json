@@ -1,0 +1,18 @@
+{
+  "name": "caspa-aio",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "postinstall": "node -e \"const fs=require('fs');const {execSync}=require('child_process');fs.existsSync('third_party/agenticSeek')||execSync('git clone --depth 1 https://github.com/Fosowl/agenticSeek.git third_party/agenticSeek',{stdio:'inherit'})\"",
+    "dev": "pnpm --filter caspa-launcher dev",
+    "build": "pnpm --filter caspa-launcher build",
+    "make:win": "pnpm --filter caspa-launcher make:win",
+    "make:mac": "pnpm --filter caspa-launcher make:mac",
+    "make:linux": "pnpm --filter caspa-launcher make:linux"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  }
+}
